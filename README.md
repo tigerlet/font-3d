@@ -1,68 +1,91 @@
-Complete Project Description: TrueType Font to 3D Model Generator
+# GlyphExtrude — TTF to 3D Model Generator v4.0
 
-I. Project Positioning & Core Value
+A PyQt5-based GUI application that converts TrueType/OpenType fonts into 3D models with texture mapping support.
+![example1.png](example1.png)
+![example2.png](example2.png)
+## Features
 
-This is a Python-based tool dedicated to accurately converting text from TrueType/OpenType fonts into 3D STL models with hole structures. It is specifically designed for 3D printing, 3D modeling, cultural and creative design, industrial design, and other related scenarios. It solves critical pain points of traditional text-to-3D conversion, such as inaccurate font contour recognition, failure to automatically handle holes in Chinese characters/letters (e.g., inner hollow parts of "中", "回", "A"), and low model precision. With one click, it can generate standard STL models from any text that are ready for direct 3D printing.
+- **Font to 3D Conversion**: Convert any TTF/OTF font character into an extruded 3D mesh
+- **Multi-character Support**: Generate 3D models for entire strings/text
+- **Texture Mapping**: Apply texture images with multiple UV mapping types (planar, cylindrical, spherical, box)
+- **Nested Contour Handling**: Properly handles complex characters with nested structures (e.g., Chinese characters with holes like "国")
+- **Multiple Export Formats**: OBJ (with textures), STL, PLY, 3MF
+- **2D Contour Preview**: Visualize font glyph contours before 3D generation
+- **Adjustable Parameters**: Control extrusion height, character spacing, and scale
+- **Config Persistence**: Automatically saves and loads preferences
 
-II. Core Features
+## Requirements
 
-Full Font Compatibility: Supports all font files in .ttf/.otf formats (covers Chinese, English, symbols, and numbers);
-Precise Contour Extraction: Fully parses vector contours of fonts, including straight lines and cubic Bezier curves, restoring the original shape of fonts;
-Intelligent Hole Processing: Automatically identifies the inner and outer contour hierarchy of text, perfectly generating 3D models with hollow structures (e.g., inner holes of Chinese characters, letters O/8);
-3D Model Customization: Customize extrusion height and character spacing to adapt to different 3D printing/modeling requirements;
-Standard Format Output: Generates industry-standard STL models compatible with all 3D software including Cura, Blender, SolidWorks;
-Batch Text Generation: Supports generating continuously arranged 3D models for single characters, multiple characters, Chinese names, and short sentences.
+```
+Python 3.x
+PyQt5
+fontTools
+shapely
+trimesh
+numpy
+```
 
-III. Technical Architecture & Core Dependencies
+Install dependencies:
 
-Developed in Python, the project adopts a full-process technical stack: Font Parsing → Contour Processing → Geometric Modeling → 3D Mesh Generation.
-Core Dependencies
-fontTools: Professional library for parsing TrueType font files and extracting vector contour data of text;
-shapely: Handles 2D polygon geometry, constructs inner/outer contour hierarchies, fixes geometric errors, and generates polygons with holes;
-trimesh: Extrudes 2D contours into 3D meshes, merges models, optimizes meshes, and exports STL files;
-numpy: Assists in calculating Bezier curves to ensure smooth contours.
-Core Module Division
-Contour Collection Module: Custom ContourPen class to accurately capture all contour points of fonts;
-Contour Hierarchy Module: Automatically distinguishes outer contours and inner holes of text to build nested structures;
-3D Extrusion Module: Stretches 2D polygons with holes into 3D solids and automatically optimizes model quality;
-Main Generation Module: Integrates the entire process, supporting multi-character typesetting, batch generation, and export.
+```bash
+pip install pyqt5 fonttools shapely trimesh numpy
+```
 
-IV. Workflow (Simplified Principle)
+## Usage
 
-Load Font: Read local TTF/OTF font files and match glyphs corresponding to the input text;
-Extract Contours: Parse vector paths of glyphs and collect all contour coordinates (lines + curves);
-Build Hierarchy: Judge contour direction, distinguish outer borders and inner holes of text, and generate 2D graphics with holes;
-Extrude 3D Model: Stretch 2D graphics with holes along the Z-axis to generate solid 3D meshes;
-Typeset & Merge: Automatically arrange multiple characters and merge them into a complete model;
-Export File: Output optimized STL 3D model files.
+Run the application:
 
-V. Project Highlights
+```bash
+python GlyphExtrude.py
+```
 
-High-Precision Restoration: Fully retains font details with smooth, jag-free curves, suitable for high-precision 3D printing;
-Fully Automated Processing: No manual contour drawing or hole patching required; generation completed with one line of code;
-Lightweight Models: Automatically optimizes vertices and faces to reduce model volume and improve 3D printing efficiency;
-Easy to Use: Only need to modify the font path and input text for quick operation without complex configuration;
-High Robustness: Includes exception handling, skips invalid characters, automatically repairs geometric errors, and generates models stably.
+### Basic Workflow
 
-VI. Application Scenarios
+1. **Select Font**: Click "Select" in the Font group to choose a TTF or OTF file
+2. **Enter Text**: Type the text you want to convert in the Text field
+3. **Adjust Settings** (optional): Go to the "Settings" tab to adjust:
+   - Geometry: Height, spacing, and scale
+   - Texture: Enable/disable texture mapping, select image, choose UV type and scale
+4. **Generate**: Click "Generate 3D" to create the 3D mesh
+5. **Preview**: View the 2D contour and 3D mesh information
+6. **Export**: Use buttons in the 3D Mesh panel to export in your preferred format, or click "Save STL" from the main tab
 
-3D Printed Cultural Creatives: Custom 3D name characters, logo ornaments, seals, decorative text;
-3D Modeling: Quickly add text elements to modeling projects instead of manual modeling;
-Industrial Design: Generate 3D models for product logos, text reliefs, and mold text;
-Education & Learning: Teaching demonstrations for font geometry structure and 3D modeling principles.
+## Architecture
 
-VII. Usage Instructions
+### Core Components
 
-Install dependent libraries;
-Prepare TTF font files (e.g., SimSun, KaiTi);
-Call the main function and pass in the font path, text, output file name, height, and spacing;
-Run the code to automatically generate the STL model.
-Example: Generate a 3D model of the three Chinese characters "徐雨明" with a height of 25mm and character spacing of 10mm, ready for direct 3D printing.
+- **`FontManager`**: Loads and manages font files, extracts glyph information
+- **`ContourPen`**: Custom pen class that collects glyph contour data from font outlines
+- **`build_contour_hierarchy`**: Analyzes contour relationships to determine outer/inner boundaries and nested structures
+- **`extrude_contours`**: Converts 2D hierarchical contours into 3D meshes using polygon extrusion
+- **`generate_uv_coordinates`**: Generates texture mapping coordinates based on selected mapping type
+- **`export_obj_with_texture`**: Exports mesh with MTL material file for textured OBJ output
 
-VIII. Conclusion
+### UI Components
 
-This is a lightweight, efficient, and professional text-to-3D model tool. Relying on mature font parsing and geometric computing libraries, it realizes fully automatic conversion from vector fonts to standard 3D models. It perfectly solves the core pain points of text 3D modeling and can quickly meet the needs of both personal cultural creative production and small-scale industrial design, ready to use out of the box.
-Summary
-Project Core: One-click conversion of TTF fonts to 3D STL models with holes, suitable for 3D printing and 3D modeling;
-Core Capabilities: Accurate font contour extraction, automatic text hole processing, customizable model parameters, batch text generation;
-Advantages: High precision, full automation, ease of use, strong compatibility; users without professional modeling basics can quickly generate professional 3D text models.
+- **`ContourView`**: Widget for rendering 2D contour previews
+- **`TexturePreviewWidget`**: Displays selected texture images
+- **`FontPreviewWidget`**: Shows font previews
+- **`MeshView`**: 3D mesh information and export controls
+- **`MainWindow`**: Main application window with tabbed interface
+
+## Configuration
+
+Settings are automatically saved to `~/.ttf23d.json`, including:
+
+- Last used font file
+- Geometry preferences (height, spacing, scale)
+- Texture settings (image path, UV type, UV scale)
+
+## Export Formats
+
+| Format | Extension | Notes |
+|--------|-----------|-------|
+| OBJ | `.obj` | Supports texture mapping with MTL file |
+| STL | `.stl` | Standard 3D printing format |
+| PLY | `.ply` | Polygon file format |
+| 3MF | `.3mf` | 3D Manufacturing Format |
+
+## License
+
+This project is for font-to-3D conversion purposes. Please ensure you have the appropriate rights to use any fonts you convert with this tool.
