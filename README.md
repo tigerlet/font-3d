@@ -88,4 +88,11 @@ Settings are automatically saved to `~/.ttf23d.json`, including:
 
 ## License
 
-This project is for font-to-3D conversion purposes. Please ensure you have the appropriate rights to use any fonts you convert with this tool.
+GNU GPL v2
+
+## Author
+
+Yuming Xu
+
+---
+
